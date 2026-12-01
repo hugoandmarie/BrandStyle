@@ -1113,8 +1113,17 @@ export const drawerContent = defineType({
         }),
 
         defineField({
+            name: "contactEmail1_label",
+            title: "Email 1 Label",
+            type: "string",
+            group: "contact",
+            description:
+                "Email 1 Label",
+        }),
+
+        defineField({
             name: "contactEmail1",
-            title: "General Email",
+            title: "Email 1",
             type: "string",
             group: "contact",
 
@@ -1123,8 +1132,17 @@ export const drawerContent = defineType({
         }),
 
         defineField({
+            name: "contactEmail2_label",
+            title: "Email 2 Label",
+            type: "string",
+            group: "contact",
+            description:
+                "Email 2 Label",
+        }),
+
+        defineField({
             name: "contactEmail2",
-            title: "Careers Email",
+            title: "Email 2",
             type: "string",
             group: "contact",
 

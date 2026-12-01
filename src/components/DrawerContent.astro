@@ -116,7 +116,9 @@ const drawerContent = await sanityClient.fetch(`
       street,
       cityStateZip
     },
+    contactEmail1_label,
     contactEmail1,
+    contactEmail2_label,
     contactEmail2,
     aboutTitle,
     servicesTitle,
@@ -355,12 +357,12 @@ const mainContent = await sanityClient.fetch(`
             </section>
             <section class="flex flex-col md:flex-row gap-10 md:gap-40 w-full">
                 <div>
-                    <h3 class="drawer-title-text">Inquiries</h3>
-                    <a href={`mailto: ${drawerContent.contactEmail1}`} class="mt-5">{drawerContent.contactEmail1}</a>
+                    <h3 class="drawer-title-text mb-5">{drawerContent.contactEmail1_label}</h3>
+                    <a href={`mailto: ${drawerContent.contactEmail1}`}>{drawerContent.contactEmail1}</a>
                 </div>
                 <div>
-                    <h3 class="drawer-title-text">Careers</h3>
-                    <a href={`mailto: ${drawerContent.contactEmail2}`} class="mt-5">{drawerContent.contactEmail2}</a>
+                    <h3 class="drawer-title-text mb-5">{drawerContent.contactEmail2_label}</h3>
+                    <a href={`mailto: ${drawerContent.contactEmail2}`}>{drawerContent.contactEmail2}</a>
                 </div>
             </section>
         </div>
