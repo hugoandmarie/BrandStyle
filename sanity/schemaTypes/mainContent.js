@@ -23,6 +23,10 @@ export const mainContent = defineType({
             title: "Services",
         },
         {
+            name: "clients",
+            title: "Select Clients",
+        },
+        {
             name: "podcast",
             title: "Podcast",
         },
@@ -101,6 +105,15 @@ export const mainContent = defineType({
         }),
 
         // SERVICES
+        defineField({
+            name: "servicesSubtitle",
+            title: "Services Subtitle",
+            type: "string",
+            group: "services",
+            description:
+                "Subtitle for Services section on main page.",
+        }),
+
         defineField({
             name: "servicesImages",
             title: "Service Cards",
@@ -227,6 +240,111 @@ export const mainContent = defineType({
             title: "Learn More Link",
             type: "object",
             group: "services",
+            fields: [
+                defineField({
+                    name: "text",
+                    title: "Link Text",
+                    type: "string",
+                    validation: (Rule) => Rule.required(),
+                }),
+                defineField({
+                    name: "url",
+                    title: "Link URL",
+                    type: "string",
+                    description:
+                        'Use a relative path for internal links (e.g. "/about") or a full URL for external links (e.g. "https://google.com").',
+                    validation: (Rule) =>
+                        Rule.custom((value) => {
+                            if (!value) return true;
+
+                            const isInternal = value.startsWith("/");
+                            const isExternal =
+                                value.startsWith("https://") ||
+                                value.startsWith("http://");
+
+                            return (
+                                isInternal ||
+                                isExternal ||
+                                'Link must start with "/" or "http://"/"https://".'
+                            );
+                        }),
+                }),
+            ],
+        }),
+
+        // SELECT CLIENTS
+        defineField({
+            name: "clientsSubtitle",
+            title: "Select Clients Subtitle",
+            type: "string",
+            group: "clients",
+            description:
+                "Subtitle for Select Client  section on main page.",
+        }),
+
+        defineField({
+            name: "clientsLogos",
+            title: "Select Clients Logos",
+            type: "array",
+            group: "clients",
+            description: "Upload client logos to feature.",
+
+            of: [
+                defineArrayMember({
+                    name: "clientLogo",
+                    title: "Client Logo",
+                    type: "object",
+
+                    fields: [
+                        defineField({
+                            name: "image",
+                            title: "Logo",
+                            type: "image",
+                            validation: (Rule) => Rule.required(),
+                        }),
+
+                        defineField({
+                            name: "text",
+                            title: "Client Title",
+                            type: "string",
+                            description: "Enter client name.",
+                        }),
+
+                        defineField({
+                            name: "url",
+                            title: "External Link",
+                            type: "string",
+                            description:
+                                'Enter a full external URL, e.g. "https://example.com".',
+                            validation: (Rule) =>
+                                Rule.custom((value) => {
+                                    if (!value) return true;
+
+                                    return (
+                                        value.startsWith("https://") ||
+                                        value.startsWith("http://") ||
+                                        'URL must start with "https://" or "http://".'
+                                    );
+                                }),
+                        }),
+                    ],
+
+                    preview: {
+                        select: {
+                            title: "text",
+                            subtitle: "url",
+                            media: "image",
+                        },
+                    },
+                }),
+            ],
+        }),
+
+        defineField({
+            name: "viewAllClientsLink",
+            title: "View All Clients Link",
+            type: "object",
+            group: "clients",
             fields: [
                 defineField({
                     name: "text",

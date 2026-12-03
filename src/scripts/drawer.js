@@ -15,10 +15,40 @@ const drawerRoutes = {
 
 
 // =====================================================
+// SCROLL TO HASH (inside the drawer)
+// =====================================================
+
+const EXTRA_GAP = 10; // space between the bar and the target
+
+function scrollToHash(hash) {
+    if (!drawer || !hash || hash.length < 2) return;
+
+    const id = decodeURIComponent(hash.slice(1));
+    const el = drawer.querySelector(`#${CSS.escape(id)}`);
+    if (!el) return;
+
+    // Measure now, after the panel has been un-hidden
+    const topBar =
+        drawer.querySelector("[data-content]:not(.hidden) [data-drawer-topbar]") ??
+        drawer.querySelector("[data-drawer-topbar]");
+
+    const offset = (topBar?.getBoundingClientRect().height ?? 0) + EXTRA_GAP;
+
+    const top =
+        el.getBoundingClientRect().top -
+        drawer.getBoundingClientRect().top +
+        drawer.scrollTop -
+        offset;
+
+    drawer.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+}
+
+
+// =====================================================
 // OPEN DRAWER
 // =====================================================
 
-function openDrawer(target) {
+function openDrawer(target, hash = "") {
     if (!drawer || !overlay) return;
 
     const content = document.querySelector(
@@ -60,15 +90,18 @@ function openDrawer(target) {
     overlay.classList.add("opacity-100");
 
     document.body.classList.add("overflow-hidden");
+
+    // Jump to the section (content is un-hidden, so layout is measurable)
+    scrollToHash(hash);
 }
 
 
-function openDrawerFromPath(path) {
+function openDrawerFromPath(path, hash = "") {
     const target = drawerRoutes[path];
 
     if (!target) return false;
 
-    openDrawer(target);
+    openDrawer(target, hash);
 
     return true;
 }
@@ -126,10 +159,10 @@ links.forEach((link) => {
 
         event.preventDefault();
 
-        openDrawerFromPath(url.pathname);
+        openDrawerFromPath(url.pathname, url.hash);
 
-        // Update browser URL
-        history.pushState({}, "", url.pathname);
+        // Update browser URL (keep the hash)
+        history.pushState({}, "", url.pathname + url.hash);
 
         // Tell header/footer that route changed
         window.dispatchEvent(
@@ -159,10 +192,10 @@ overlay?.addEventListener("click", () => {
 // =====================================================
 
 window.addEventListener("popstate", () => {
-    const path = window.location.pathname;
+    const { pathname, hash } = window.location;
 
-    if (drawerRoutes[path]) {
-        openDrawerFromPath(path);
+    if (drawerRoutes[pathname]) {
+        openDrawerFromPath(pathname, hash);
     } else {
         closeDrawer(false);
     }
@@ -177,4 +210,4 @@ window.addEventListener("popstate", () => {
 // DIRECT URL LOAD
 // =====================================================
 
-openDrawerFromPath(window.location.pathname);
+openDrawerFromPath(window.location.pathname, window.location.hash);

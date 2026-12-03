@@ -27,10 +27,18 @@ const mainContent = await sanityClient.fetch(`
         text,
         url
     },
+    servicesSubtitle,
     servicesImages[] {
     image,
     text
     },
+    clientsSubtitle,
+    clientsLogos[] {
+        image,
+        text,
+        url
+    },
+    viewAllClientsLink,
     founderStatement,
     podcastDesc1,
     textLinks[] {
@@ -77,8 +85,9 @@ const mainContent = await sanityClient.fetch(`
                 <a href={mainContent.learnMoreLink1?.url} data-drawer-link class="link-text mt-7 md:mt-10 xl:mt-14">{mainContent.learnMoreLink1?.text}</a>
             </div>
         </section>
+        <!-- SERVICES -->
         <section class="relative px-[10dvw] md:px-[8dvw] xl:px-0 flex flex-col gap-8 md:gap-12 xl:gap-18 ">
-            <h2 class="body-text text-center">We Do This Through</h2>
+            <h2 class="body-text text-center">{mainContent.servicesSubtitle}</h2>
             <div class="flex flex-col justify-center items-center md:flex-row md:flex-wrap xl:flex-col gap-9 md:gap-7 xl:gap-9 2xl:gap-11">
                 {mainContent.servicesImages?.map((service) => (
                     // MOBILE/TABLET
@@ -107,6 +116,25 @@ const mainContent = await sanityClient.fetch(`
                     className="w-[80dvw] lg:w-[60dvw]"
             />
             <a href={mainContent.learnMoreLink3?.url} data-drawer-link class="link-text text-center">{mainContent.learnMoreLink3?.text}</a>
+        </section>
+        <section class="flex flex-col items-center gap-8 md:gap-12 xl:gap-18 w-full xl:w-8/12 px-[10dvw] md:px-[8dvw] xl:px-0">
+            <h2 class="body-text text-center">{mainContent.clientsSubtitle}</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 justify-items-center gap-x-6 gap-y-4 lg:gap-y-10 lg:gap-x-18">
+                {mainContent.clientsLogos?.map((client) => (
+                        <a
+                                href={client.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                        >
+                            <img
+                                    src={urlFor(client.image).width(600).url()}
+                                    alt={client.text || ""}
+                                    class="w-full h-full object-contain"
+                            />
+                        </a>
+                ))}
+            </div>
+            <a href={mainContent.viewAllClientsLink?.url} data-drawer-link class="link-text text-center">{mainContent.viewAllClientsLink?.text}</a>
         </section>
         <!-- PODCAST INFO -->
         <section class="relative flex flex-col items-center xl:flex-row w-[90dvw] md:w-[60dvw] xl:w-[70dvw] 2xl:w-[60dvw] gap-8 md:gap-12 xl:gap-18">
