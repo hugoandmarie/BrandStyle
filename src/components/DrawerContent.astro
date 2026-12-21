@@ -223,7 +223,7 @@ const mainContent = await sanityClient.fetch(`
                 <p class="mt-7">{drawerContent.aboutVisibilityAdvText}</p>
                 <div class="flex gap-10 mt-7">
                     <a href={drawerContent.aboutDetailLink2?.url} data-drawer-link class="link-text w-fit!">{drawerContent.aboutDetailLink2?.text}</a>
-                    <a href={drawerContent.aboutDetailLink3?.url} data-drawer-link class="link-text w-fit!">{drawerContent.aboutDetailLink3?.text}</a>
+                    <a href={drawerContent.aboutDetailLink3?.url} target="_blank" data-drawer-link class="link-text w-fit!">{drawerContent.aboutDetailLink3?.text}</a>
                 </div>
             </section>
         </div>
@@ -300,7 +300,7 @@ const mainContent = await sanityClient.fetch(`
                                 altLayout={true}
                         />
                 ))}
-                <a href={drawerContent.podcastLink1?.url} data-drawer-link class="link-text mt-7 text-start md:text-center">{drawerContent.podcastLink1?.text}</a>
+                <a href={drawerContent.podcastLink1?.url} target="_blank" data-drawer-link class="link-text mt-7 text-start md:text-center">{drawerContent.podcastLink1?.text}</a>
             </section>
             <section>
                 <h3 class="drawer-title-text">{drawerContent.podcastSubTitle}</h3>
@@ -319,7 +319,7 @@ const mainContent = await sanityClient.fetch(`
             <section>
                 <h3 class="drawer-title-text">The Visibility Advantage</h3>
                 <p class="mt-7">{drawerContent.toolkitMainText}</p>
-                <a href={drawerContent.i?.url} data-drawer-link class="link-text mt-7">{drawerContent.visibilityAdvLink1?.text}</a>
+                <a href={drawerContent.visibilityAdvLink1?.url} target="_blank" data-drawer-link class="link-text mt-7">{drawerContent.visibilityAdvLink1?.text}</a>
             </section>
             <section class="flex flex-col gap-8 md:gap-24">
                 {drawerContent.toolkitImages?.map((toolkit) => (
@@ -334,7 +334,7 @@ const mainContent = await sanityClient.fetch(`
                 ))}
             </section>
             <section class="w-full">
-                <a href={drawerContent.visibilityAdvLink2?.url} data-drawer-link class="link-text mt-7">{drawerContent.visibilityAdvLink2?.text}</a>
+                <a href={drawerContent.visibilityAdvLink2?.url} target="_blank" data-drawer-link class="link-text mt-7">{drawerContent.visibilityAdvLink2?.text}</a>
             </section>
         </div>
     </div>
