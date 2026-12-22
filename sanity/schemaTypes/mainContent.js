@@ -631,7 +631,7 @@ export const mainContent = defineType({
                             type: "string",
                             description:
                                 'For example: "Authority" or "Clarity".',
-                            validation: (Rule) => Rule.required(),
+                            // validation: (Rule) => Rule.required(),
                         }),
                     ],
 
